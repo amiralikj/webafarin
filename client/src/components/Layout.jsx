@@ -9,7 +9,7 @@ export function Logo() {
       <span className="logo-mark" dir="ltr">&lt;/&gt;</span>
       <span>
         وب‌آفرین
-        <span style={{ display: 'block', fontSize: 11, fontWeight: 500, color: 'var(--muted)', lineHeight: 1.2 }}>
+        <span className="logo-sub">
           طراحی سایت و فروش قالب
         </span>
       </span>
@@ -22,6 +22,7 @@ export function Header() {
   const { count } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const headerRef = useRef(null);
   const userMenuRef = useRef(null);
   const navigate = useNavigate();
 
@@ -30,9 +31,23 @@ export function Header() {
       if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
         setUserMenuOpen(false);
       }
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
     }
-    document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        setUserMenuOpen(false);
+        setMenuOpen(false);
+      }
+    }
+    // pointerdown لمس گوشی را هم مطمئن پوشش می‌دهد (mousedown در iOS همیشه اجرا نمی‌شود).
+    document.addEventListener('pointerdown', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   async function handleLogout() {
@@ -49,10 +64,10 @@ export function Header() {
   ];
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="container header-inner">
         <Logo />
-        <nav className={`main-nav ${menuOpen ? 'open' : ''}`}>
+        <nav id="main-nav" className={`main-nav ${menuOpen ? 'open' : ''}`}>
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -69,20 +84,36 @@ export function Header() {
               پنل مدیریت
             </NavLink>
           )}
+          {/* در گوشی‌های باریک، ورود و ثبت‌نام به‌جای نوار بالا اینجا دیده می‌شوند. */}
+          {!user && (
+            <div className="nav-auth">
+              <Link to="/login" className="btn btn-ghost" onClick={() => setMenuOpen(false)}>ورود</Link>
+              <Link to="/signup" className="btn btn-primary" onClick={() => setMenuOpen(false)}>ثبت‌نام</Link>
+            </div>
+          )}
         </nav>
 
         <div className="header-actions">
-          <Link to="/cart" className="icon-btn" aria-label="سبد خرید" title="سبد خرید">
+          <Link to="/cart" className="icon-btn" aria-label="سبد خرید" title="سبد خرید" onClick={() => setMenuOpen(false)}>
             🛒
             {count > 0 && <span className="cart-badge">{count.toLocaleString('fa-IR')}</span>}
           </Link>
 
           {user ? (
             <div className="user-menu" ref={userMenuRef}>
-              <button type="button" className="user-chip" onClick={() => setUserMenuOpen((v) => !v)}>
+              <button
+                type="button"
+                className="user-chip"
+                aria-label={`منوی حساب ${user.name}`}
+                aria-expanded={userMenuOpen}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setUserMenuOpen((v) => !v);
+                }}
+              >
                 <span className="avatar">{user.name.trim().charAt(0) || '؟'}</span>
-                <span>{user.name}</span>
-                <span aria-hidden="true">▾</span>
+                <span className="user-chip-text">{user.name}</span>
+                <span className="user-chip-text" aria-hidden="true">▾</span>
               </button>
               {userMenuOpen && (
                 <div className="dropdown">
@@ -98,18 +129,23 @@ export function Header() {
             </div>
           ) : (
             <>
-              <Link to="/login" className="btn btn-ghost btn-sm">ورود</Link>
-              <Link to="/signup" className="btn btn-primary btn-sm">ثبت‌نام</Link>
+              <Link to="/login" className="btn btn-ghost btn-sm header-auth">ورود</Link>
+              <Link to="/signup" className="btn btn-primary btn-sm header-auth">ثبت‌نام</Link>
             </>
           )}
 
           <button
             type="button"
             className="icon-btn menu-toggle"
-            aria-label="منو"
-            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? 'بستن منو' : 'باز کردن منو'}
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            onClick={() => {
+              setUserMenuOpen(false);
+              setMenuOpen((v) => !v);
+            }}
           >
-            ☰
+            {menuOpen ? '✕' : '☰'}
           </button>
         </div>
       </div>

@@ -209,7 +209,7 @@ export default function Admin() {
                     <div key={o.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '10px 0', borderBottom: '1px solid var(--line)' }}>
                       <span>
                         <b>{o.type === 'design' ? '🎨 طراحی سایت' : '🧩 خرید قالب'}</b>
-                        <span style={{ color: 'var(--muted)', fontSize: 13, marginInlineStart: 10 }}>
+                        <span style={{ color: 'var(--muted)', fontSize: 13, marginInlineStart: 10, unicodeBidi: 'isolate' }}>
                           {o.customer?.name} · {formatDate(o.createdAt)}
                         </span>
                       </span>
@@ -346,7 +346,7 @@ export default function Admin() {
               </div>
 
               <div className="table-wrap">
-                <table>
+                <table className="stack-table">
                   <thead>
                     <tr><th>قالب</th><th>دسته</th><th>قیمت</th><th>فروش</th><th>وضعیت</th><th>عملیات</th></tr>
                   </thead>
@@ -359,10 +359,10 @@ export default function Admin() {
                             <b>{t.title}</b>
                           </div>
                         </td>
-                        <td>{t.category}</td>
-                        <td>{formatPrice(t.price)}</td>
-                        <td>{(t.sales || 0).toLocaleString('fa-IR')}</td>
-                        <td>{t.isActive === false ? <span className="badge badge-gray">غیرفعال</span> : <span className="badge badge-green">فعال</span>}</td>
+                        <td data-label="دسته">{t.category}</td>
+                        <td data-label="قیمت">{formatPrice(t.price)}</td>
+                        <td data-label="فروش">{(t.sales || 0).toLocaleString('fa-IR')}</td>
+                        <td data-label="وضعیت">{t.isActive === false ? <span className="badge badge-gray">غیرفعال</span> : <span className="badge badge-green">فعال</span>}</td>
                         <td>
                           <div className="row-actions">
                             <button type="button" className="btn btn-ghost btn-sm" onClick={() => startEdit(t)}>ویرایش</button>
@@ -380,7 +380,7 @@ export default function Admin() {
 
           {tab === 'users' && (
             <div className="table-wrap">
-              <table>
+              <table className="stack-table">
                 <thead>
                   <tr><th>کاربر</th><th>ایمیل</th><th>نقش</th><th>تاریخ عضویت</th><th>وضعیت</th><th>عملیات</th></tr>
                 </thead>
@@ -396,10 +396,10 @@ export default function Admin() {
                             {isSelf && <span className="badge badge-blue">شما</span>}
                           </span>
                         </td>
-                        <td><span className="mono" style={{ direction: 'ltr' }}>{u.email}</span></td>
-                        <td>{u.role === 'admin' ? <span className="badge">مدیر 👑</span> : <span className="badge badge-gray">کاربر</span>}</td>
-                        <td>{formatDate(u.createdAt)}</td>
-                        <td>{u.isActive ? <span className="badge badge-green">فعال</span> : <span className="badge badge-red">مسدود</span>}</td>
+                        <td data-label="ایمیل"><span className="mono" style={{ direction: 'ltr' }}>{u.email}</span></td>
+                        <td data-label="نقش">{u.role === 'admin' ? <span className="badge">مدیر 👑</span> : <span className="badge badge-gray">کاربر</span>}</td>
+                        <td data-label="تاریخ عضویت">{formatDate(u.createdAt)}</td>
+                        <td data-label="وضعیت">{u.isActive ? <span className="badge badge-green">فعال</span> : <span className="badge badge-red">مسدود</span>}</td>
                         <td>
                           {!isSelf ? (
                             <div className="row-actions">

@@ -213,7 +213,7 @@ export default function Dashboard() {
                             >
                               <span>
                                 <b>{item.title}</b>
-                                <span style={{ color: 'var(--muted)', fontSize: 13, marginInlineStart: 10 }}>{formatPrice(item.price)}</span>
+                                <span style={{ color: 'var(--muted)', fontSize: 13, marginInlineStart: 10, unicodeBidi: 'isolate' }}>{formatPrice(item.price)}</span>
                               </span>
                               {(o.status === 'paid' || o.status === 'delivered') ? (
                                 <a
