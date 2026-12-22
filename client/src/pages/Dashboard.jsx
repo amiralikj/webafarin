@@ -11,7 +11,7 @@ const TABS = [
   { id: 'orders', label: '🎨 سفارش‌های طراحی' },
   { id: 'purchases', label: '📥 خریدهای من' },
   { id: 'favorites', label: '♥ علاقه‌مندی‌ها' },
-  { id: 'security', label: '🔒 امنیت حساب' },
+  { id: 'security', label: '🔒 رمز عبور و امنیت' },
 ];
 
 function statusBadge(status) {
@@ -330,8 +330,8 @@ function SecurityTab({ user, onLoggedOut }) {
       <div className="card">
         <h3 style={{ marginTop: 0 }}>تغییر رمز عبور</h3>
         <p className="hint" style={{ marginBottom: 16 }}>
-          رمز جدید باید حداقل ۱۰ کاراکتر و شامل حرف بزرگ، حرف کوچک، عدد و نماد باشد.
-          پس از تغییر رمز، همه نشست‌های قبلی باطل می‌شوند.
+          رمز جدید باید دست‌کم ۱۰ حرف داشته باشد و ترکیبی از حروف بزرگ و کوچک، عدد و نشانه باشد.
+          بعد از تغییر رمز، اگر در دستگاه دیگری هم وارد حساب شده باشید، باید دوباره وارد شوید.
         </p>
         {error && <div className="alert alert-error">{error}</div>}
         {success && <div className="alert alert-success">{success}</div>}
@@ -351,11 +351,11 @@ function SecurityTab({ user, onLoggedOut }) {
       </div>
 
       <div className="card" style={{ marginTop: 20, borderColor: '#fecaca' }}>
-        <h3 style={{ marginTop: 0, color: 'var(--danger)' }}>خروج امن از حساب</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--danger)' }}>خروج از حساب</h3>
         <p className="hint" style={{ marginBottom: 14 }}>
-          اگر از دستگاه اشتراکی استفاده می‌کنید حتماً خارج شوید؛ خروج، همه توکن‌های فعال شما را باطل می‌کند.
+          اگر با گوشی یا کامپیوتر شخص دیگری وارد حساب شده‌اید، بعد از تمام شدن کارتان حتماً از حساب خارج شوید تا کس دیگری به حساب شما دسترسی نداشته باشد.
         </p>
-        <button type="button" className="btn btn-danger" onClick={onLoggedOut}>🚪 خروج از حساب و ابطال نشست‌ها</button>
+        <button type="button" className="btn btn-danger" onClick={onLoggedOut}>🚪 خروج از حساب</button>
       </div>
     </>
   );

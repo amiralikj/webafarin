@@ -49,7 +49,7 @@ export default function ResetPassword() {
         <div className="form-head">
           <div className="logo-mark" style={{ width: 52, height: 52, fontSize: 24 }}>🛡️</div>
           <h1>تعیین رمز عبور جدید</h1>
-          <p>یک رمز قوی جدید انتخاب کنید. همه نشست‌های قبلی شما باطل خواهند شد.</p>
+          <p>یک رمز عبور قوی و تازه انتخاب کنید. بعد از تغییر رمز، باید دوباره وارد حساب شوید.</p>
         </div>
 
         {error && <div className="alert alert-error">{error}</div>}

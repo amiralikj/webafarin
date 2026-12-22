@@ -131,7 +131,7 @@ export default function Cart() {
               {submitting ? 'در حال ثبت سفارش…' : user ? 'ثبت سفارش و ادامه خرید ←' : 'ورود و ثبت سفارش'}
             </button>
             <p className="hint" style={{ textAlign: 'center', marginTop: 12 }}>
-              🔒 قیمت‌ها سمت سرور محاسبه می‌شوند و قابل دستکاری از مرورگر نیستند.
+              🔒 مبلغ نهایی هنگام ثبت سفارش محاسبه می‌شود و تغییر نخواهد کرد.
             </p>
           </aside>
         </div>

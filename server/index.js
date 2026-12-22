@@ -379,12 +379,12 @@ function authRequired(req, res, next) {
     });
   } catch {
     clearAuthCookie(res);
-    return fail(res, 401, 'نشست شما منقضی شده است؛ دوباره وارد شوید.');
+    return fail(res, 401, 'ورود شما منقضی شده است؛ دوباره وارد شوید.');
   }
   const user = getDb().users.find((u) => u.id === payload.sub);
   if (!user || !user.isActive || user.tokenVersion !== payload.tv) {
     clearAuthCookie(res);
-    return fail(res, 401, 'نشست شما منقضی شده است؛ دوباره وارد شوید.');
+    return fail(res, 401, 'ورود شما منقضی شده است؛ دوباره وارد شوید.');
   }
   req.user = user;
   next();

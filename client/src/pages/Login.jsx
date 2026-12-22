@@ -85,7 +85,7 @@ export default function Login() {
           حساب ندارید؟ <Link to="/signup">ثبت‌نام کنید</Link>
         </p>
         <p className="hint" style={{ textAlign: 'center', marginTop: 14 }}>
-          🔒 ورود امن با کوکی HttpOnly — رمز شما هرگز در مرورگر ذخیره نمی‌شود.
+          🔒 اطلاعات ورود شما به‌صورت امن محافظت می‌شود و رمزتان در مرورگر ذخیره نخواهد شد.
         </p>
       </div>
     </div>

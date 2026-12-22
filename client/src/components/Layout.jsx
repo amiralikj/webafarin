@@ -147,16 +147,6 @@ export function Footer() {
             <Link to="/cart">سبد خرید</Link>
             <Link to="/dashboard">پنل کاربری</Link>
           </div>
-          <div>
-            <h4>امنیت و اعتماد</h4>
-            <p style={{ fontSize: 14, margin: 0 }}>
-              🔒 رمزهای عبور با الگوریتم bcrypt هش می‌شوند.
-              <br />
-              🛡️ نشست امن HttpOnly و محافظت CSRF و Rate-Limit.
-              <br />
-              💳 قیمت‌ها همیشه سمت سرور محاسبه می‌شوند.
-            </p>
-          </div>
         </div>
         <div className="footer-bottom">
           © {year} وب‌آفرین — تمامی حقوق محفوظ است.
