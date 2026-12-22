@@ -127,7 +127,7 @@ export default function TemplateDetail() {
 
           <div className="big-price">
             {template.oldPrice && template.price > 0 && (
-              <span style={{ color: 'var(--muted)', fontSize: 17, textDecoration: 'line-through', fontWeight: 400, marginInlineEnd: 10 }}>
+              <span style={{ color: 'var(--muted)', fontSize: 17, textDecoration: 'line-through', fontWeight: 400, marginInlineEnd: 10, unicodeBidi: 'isolate' }}>
                 {template.oldPrice.toLocaleString('fa-IR')}
               </span>
             )}
